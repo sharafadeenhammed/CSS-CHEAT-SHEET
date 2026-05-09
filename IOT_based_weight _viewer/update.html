@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPDATE | WiFi</title>
+    <style>
+        *{
+            margin:0px;
+            padding:0px;
+        }
+        body{
+            scroll-behavior: smooth;
+            transition:100ms;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* background: #536976; */
+            background: darkslategrey;
+            overflow-x:hidden ;
+            margin-bottom:200px;
+            margin-top:50px;
+        }
+        .highlight{
+            color: orangered;
+            padding:10px;
+            text-align: center;
+            font-size:25px;
+            
+        }
+        .currentPage {
+            background: orangered;
+            text-align: center;
+            color: #FFF;
+        }
+        header>h1{
+            font-size:18px;
+            color:white;
+            display:inline;
+            text-align: center;
+        }
+        header{
+            border-radius: 15px;
+            background:#000;
+            width: 400px;
+            padding:20px;
+            margin: auto;
+            text-align: center;
+            margin-top:30px;
+        }
+        .container{
+            width:70%;
+            margin:auto;
+        }
+       nav a{
+            text-decoration: none;
+            color: white;
+            background: #928dab;
+            padding:5px;
+            border-radius: 5px;
+            transition: 1s;
+            transition-timing-function: linear;
+        }
+        nav li{
+            transition: 200ms;
+            transition-timing-function: ease-in-out;
+            margin-right: 10px;
+        }
+       nav ul{
+            justify-content: center;
+            text-align: center;;
+            display:flex;
+            margin-top:30px;
+            list-style: none;
+        }
+        nav li:hover{
+            transform: scale(1.1);
+        }
+       .output{
+           color: #fff;
+           margin-top:20px;
+           margin-bottom:30px ;
+           box-sizing: border-box;
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+       }
+       .temp{
+        border: 2px solid #acb6e5;
+        border-radius: 15px;
+        padding:10px;
+        width: 400px;
+        background: #185a9d;
+        /* background: #000; */
+
+        margin-top: 20px;
+        margin-bottom: 20px;
+       }       
+       .height{
+        border: 2px solid #acb6e5;        border-radius: 15px;
+        padding:10px;
+        width: 400px;
+        background: #ffa751;
+        /* background: #000; */
+        margin-top: 20px;
+        margin-bottom: 20px;
+       }
+       .weight{
+        border: 2px solid #acb6e5;
+        border-radius: 15px;
+        width: 400px;
+        padding:10px;
+        background: #9733ee;
+        /* background: #000; */
+        margin-top: 20px;
+
+        margin-bottom: 20px;
+       }
+       .bmi{
+        border: 2px solid #acb6e5;
+        border-radius: 15px;
+        width: 400px;
+        background: #61045f;
+        /* background: #000; */
+        padding:10px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+       }
+       .temp p,.bmi p,.height p,.weight p{
+        display:inline;
+       }
+
+       .input{
+           display:flex;
+           flex-direction: column;
+           box-sizing: border-box;
+           align-items: center;
+       }
+       label{
+        margin-top:30px;
+        color:#fff;
+        font-weight:bolder;
+        font-size: 25px;
+        text-align: left;
+    }
+    input[type="text"]{
+        margin-top :10px;
+        margin-bottom:10px;
+        padding: 12px 5px;
+        font-size: 18px;
+        width: 300px; 
+        outline:none;
+        border:none;
+        border-radius:10px ;
+        transition:200ms;
+        transition-timing-function: linear;
+    }
+
+    input[type="text"]:focus{
+        transform: scale(1.05);
+         border: 3px solid #ba8b02;
+
+    }
+    .getbtn, .setbtn{
+        display: flex;
+        flex-direction: column;
+        width: 200px;
+        
+       
+        
+    }
+
+    .stopAnimate{
+        visibility: hidden;
+        animation-play-state: paused;
+    }
+    
+    .annim{
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        width: 200px;
+        align-items: center;
+        justify-content: center;
+       
+    }
+    .annim>div{
+        animation-name:animate;
+        animation-duration: 700ms;
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+        background: rgba(175,182,229,0.4);
+        border-top:blue solid 3px;
+        border-bottom:#f00 solid 3px;
+        border-left: green solid 3px;
+        border-right: yellow solid 3px;
+        border-radius:50% 50% 50% 50% ;
+        width: 20px;
+        height: 20px;
+    }
+    @keyframes animate {
+    0% {}
+    25%{transform: rotate(90deg);}
+    50%{transform: rotate(180deg);}
+    75%{transform: rotate(270deg);}
+    100%{transform: rotate(360deg);}
+}
+    .getbtn input,.setbtn input{
+        font-weight: bolder;
+        font-size: 18px;
+        color: white;
+        border:none;
+        border-radius: 30px;
+        outline:none;
+        padding: 20px 3px;   
+        background-color: #ba8b02;
+        transition:200ms;
+        transition-timing-function: linear;
+    }
+
+    .getbtn input:hover,.setbtn input:hover{
+        transform: scale(1.1);
+    }
+
+    #errInfo{
+        background: rgba(175,182,229,0.4);
+        border: 2px solid #acb6e5;
+        padding:8px;
+        font-weight: bolder;
+        font-style: italic;
+        color:#f00;
+        font-size:20px;
+        min-height: 30px;
+        visibility: hidden;
+    }
+    #errInfo span{
+        color:yellow;
+        font-size: 23px;
+        font-style: normal;
+    }
+
+    @media(max-width:450px) {
+        input[type="text"],.temp,.height,.weight,.bmi, header{
+            width:250px;
+        }
+        header{
+            padding:10px 5px;
+        }
+        nav ul{
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .getbtn input:hover,.setbtn input:hover{
+        transform: scale(1);
+    }
+    .getbtn input:active,.setbtn input:active{
+        transform: scale(1.1);
+    }
+       
+        
+    }
+     .success{
+        background:rgba(240, 234, 234, 1.0);
+        border: 2px solid #acb6e5;
+        width: 0px;
+        min-height:75px;
+        margin:auto;
+        transition: 700ms;
+        visibility: hidden;
+        position: fixed;
+        top: 15%;;
+        left:25%;
+        text-align: center;
+        z-index: 2;
+        font-size: 30px;
+        font-weight: bolder;
+        /* padding:20px; */
+        color:green;
+     }
+     .error{
+        background:rgba(240, 234, 234, 1.0);
+        border: 2px solid #acb6e5;
+        width: 0px;
+        min-height:75px;
+        margin:auto;
+        transition: 700ms;
+        visibility: hidden;
+        position: fixed;
+        top: 15%;
+        left:25%;
+        text-align: center;
+        z-index: 2;
+        font-size: 30px;
+        font-weight: bolder;
+        color:red;
+
+     }
+    </style>
+</head>
+<body id="top">
+    <div>
+         <p id="msg" class=""></p>
+    </div>
+    <div>
+        <header >
+            <span class="highlight">Update wifi name</span><h1> And password</h1>
+        </header>
+    </div>
+
+    <nav class="container">
+        <ul>
+            <li>  <a href="index.html">HOME</a></li>
+
+            <li>  <a href="users.html">USERS</a></li>
+
+            <li>  <a href="about-device.html">ABOUT</a></li>
+
+            <li>  <a target="blank" href="#">BUILT BY</a></li>
+
+        </ul>
+    </nav>
+    <div class = "input">
+        <label          for="firstName">Enter New WiFi Name</label>
+        <input id="name" placeholder="WiFi Name" type="text">
+
+        <label          for="lastName">Enter New Password</label>
+        <input id="code" placeholder="Password (8 characters min)" type="text">
+
+
+        <div style="margin-top:10px;"   class="container setbtn" >
+          <input id="send" value="SUBMIT" type="button">
+      </div>
+      <script>
+          let isUpdate = true;
+          let msg = document.getElementById("msg");
+          let code = document.getElementById("code");
+          let name = document.getElementById("name");
+          let send = document.getElementById("send");
+          send.addEventListener("click",updateWifi);
+
+          function updateWifi(e){
+            if(isUpdate && name.value != "" && code.value.length >= 8){
+            let codeValue = code.value;
+            let nameValue = name.value;
+            xhr = new XMLHttpRequest();
+            xhr.open("POST","/update",true);
+            xhr.onload = function(){
+                if(this.status == 200 && this.responseText == "okay"){
+                    isUpdate = false;
+                    console.log("okay");
+                    msg.classList.remove("error");
+                    msg.classList.add("success");
+                    msg.style.transition = "700ms";
+                    msg.style.padding="20px";
+                    setTimeout(()=>msg.innerHTML = "WiFi Upadated Sucessfully &#9989; <p>PLEASE RESET DEVICE </p>",500);
+                    msg.style.visibility = "visible";
+                    msg.style.width = "50%";
+                    setTimeout(()=> {
+                        msg.style.transition = "400ms";
+                        msg.innerText = "";
+                        msg.style.padding = "0px";
+                        msg.style.width = "0vw";
+                        msg.style.visibility = "hidden";
+                        isUpdate = true;
+                        window.location.href = "index.html";
+                                },3000);
+                        code.value = "";
+                        name.value = "";
+                }
+                
+                else{
+                    isUpdate = false;
+                    console.log("not okay");
+                    msg.classList.remove("success");
+                    msg.classList.add("error");
+                    msg.style.transition = "700ms";
+                    msg.style.padding="20px";
+                    setTimeout(()=>msg.innerHTML = " Error Upadating WiFi &nbsp; &#9587; ",500);
+                    msg.style.visibility = "visible";
+                    msg.style.width = "50%";
+                    setTimeout(()=> {
+                        msg.style.transition = "400ms";
+                        msg.innerText = "";
+                        msg.style.padding = "0px";
+                        msg.style.width = "0vw";
+                        msg.style.visibility = "hidden";
+                        isUpdate = true;
+                        
+                                },3000);
+                }
+            }
+            xhr.setRequestHeader("content-type","application/x-www-form-urlencoded");
+            xhr.send(`ssid=${nameValue}&code=${codeValue}`);
+          
+            }
+            else if((code.value.length<8 || name.value == "")){
+                console.log("hhhhhh")
+                    isUpdate = false;
+                    msg.classList.remove("success");
+                    msg.classList.add("error");
+                    msg.style.transition = "700ms";
+                    msg.style.padding="20px";
+                    setTimeout(()=>msg.innerHTML = "Invalid WiFi Name or Password Too Short &#9587; ",500);
+                    msg.style.visibility = "visible";
+                    msg.style.width = "50%";
+                    setTimeout(()=> {
+                        msg.style.transition = "400ms";
+                        msg.innerText = "";
+                        msg.style.padding = "0px";
+                        msg.style.width = "0vw";
+                        msg.style.visibility = "hidden";
+                        isUpdate = true;
+                        
+                                },3000);
+                }
+          }
+      </script>
+
+    </body>
+    </html>

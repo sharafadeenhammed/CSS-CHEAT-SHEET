@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style type="text/css">
+      body {
+        margin-bottom: 100px;
+      }
+
+      @media (min-width: 768px) {
+        .container-1 {
+          display: flex;
+          flex-direction: row;
+          /*
+			align-items:flex-start
+			align-items:flex-end
+			align-items:center1
+			align-items:stretch // the default value
+			*/
+          justify-content: space-between;
+        }
+
+        .container-2 {
+          display: flex;
+          justify-content: space-between;
+          justify-content: space-between;
+          margin-top: 20px;
+        }
+      }
+
+      .container-2 {
+        margin: 20px 0px;
+      }
+
+      .container-3 {
+        display: flex;
+        flex-wrap: wrap;
+        flex-basis: 20px;
+      }
+      .container-3-box {
+        border: solid 1px #cccccc;
+        padding: 10px;
+        flex-basis: 15%;
+      }
+
+      .container-2-box {
+        border: 1px solid #cccccc;
+        width: 27%;
+        padding: 10px;
+      }
+
+      .container-1 div {
+        border: 1px solid #cccccc;
+        padding: 10px;
+      }
+      .box-1 {
+        flex: 2;
+        order: 2;
+      }
+      .box-2 {
+        flex: 1;
+        order: 1;
+      }
+      .box-3 {
+        flex: 1;
+        order: 3;
+      }
+    </style>
+    <title>Css-Flex-Box</title>
+  </head>
+  <body>
+    <div class="container-1">
+      <div class="box-1">
+        <h1>Box One</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+      <div class="box-2">
+        <h1>Box two</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+
+      <div class="box-3">
+        <h1>Box three</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+    </div>
+
+    <!-- the four five and six boxes with a mother class of container-2 -->
+
+    <div class="container-2">
+      <div class="container-2-box">
+        <h1>Box Four</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+      <div class="container-2-box">
+        <h1>Box Five</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+
+      <div class="container-2-box">
+        <h1>Box Six</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+    </div>
+
+    <!-- the seven,eight,nine,ten,eleven,and twelve boxes with a mother class of container-3 -->
+
+    <div class="container-3">
+      <div class="container-3-box">
+        <h1>Box Seven</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+      <div class="container-3-box">
+        <h1>Box Eight</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+
+      <div class="container-3-box">
+        <h1>Box Nine</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+      <div class="container-3-box">
+        <h1>Box Ten</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+      <div class="container-3-box">
+        <h1>Box Eleven</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+
+      <div class="container-3-box">
+        <h1>Box Twelve</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+    </div>
+  </body>
+</html>

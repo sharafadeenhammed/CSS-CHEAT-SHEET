@@ -1,0 +1,115 @@
+*{
+	margin:0px;
+	padding:0px;
+}
+body{
+	margin-top:40px;
+	font-family: sans-serif verdana tahoma;
+	background: #666;
+}
+.value{
+	margin-top: 15px;
+	flex-direction:column;
+	position:absolute;
+	right: 0px;
+}
+.container{
+	padding:10px;
+	width: 300px;
+	margin:auto;
+	box-sizing: border-box;
+
+}
+#init{
+	position: absolute;
+	top:2px;
+	left:2px;
+	font-weight: bolder;
+	display:block;
+}
+#problem{
+	/*box-sizing: border-box;
+	overflow: hidden;*/
+	position: absolute;
+	display:block;
+	top:7px;
+	right:2px;
+	margin:5px 0px;
+	padding:0px 5px;
+	text-align: right;
+	color: #;
+	background:transparent; 	
+	border: none;
+	padding: 5px;
+	width:100px;
+	outline: none;
+}
+
+#result{
+	position: absolute;
+	display:block;
+	top:40px;
+	right:2px;
+	margin:5px 0px;
+	padding:0px 5px;
+	transition: all 200ms
+}
+.clr{
+	clear: both;
+}
+#output-area{
+	position: relative;
+	color:#000;
+	background: #f4f4f4;
+	min-height: 100px;
+	overflow: hidden;
+	transition:all 1000ms;
+	border-bottom: 3px solid #000;
+	margin-bottom: 20px;
+}
+ul{
+	list-style: none;
+	text-decoration: none;
+	margin:none;
+	padding:none;
+
+}
+.num-row{
+	display: grid;
+	grid-template-columns:1fr 1fr 1fr; 
+
+}
+.num-row1{
+	display: grid;
+	grid-template-columns:1fr 1fr 1fr 1fr; 
+
+}
+#button{
+	background: #f00;
+	color:#0f0;
+	display: grid;
+	grid-template-columns: 3fr 1fr;
+}
+ input[type="button"],button{
+	text-align: center;
+	width: 50%;
+	margin-bottom: 5px;
+	outline: none;
+	box-shadow: none;
+	text-decoration: none;
+	transition: 200ms;
+
+
+
+}
+input[type="button"]:hover,button:hover{
+	color:#fff;
+	background: #000;
+}
+/*input[type="number"]{
+	background:transparent;
+	border: none;
+	padding: 5px;
+	width:90%;
+	outline: none;
+}*/

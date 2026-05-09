@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+    <link rel="stylesheet" href="ajax_using_xhr.css">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ajax tutorial using xhr</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Number Facts</h1>
+        <h4>Select Fact Type</h4>
+        <select name="fact-type" id="fact-type">
+            <option value="math">math</option>
+            <option value="">travia</option>
+            <option value="year">year</option>
+            <option value="date">date</option>
+        </select>
+        <p>Enter a Number, Get a Random Fact</p>
+        <input type="number" placeholder="Enter Any Number" id="input-number" class="input">
+        <div id="factText"></div>
+
+    </div>
+    <script>
+        let  number = document.getElementById("input-number");
+        number.addEventListener("input",getfact);
+        let select_box = document.getElementById("fact-type");
+        select_box.addEventListener("change",facturl);
+        let urlAddon = "";
+        function facturl() {
+            urlAddon = "/"+select_box.value;
+            console.log(urlAddon);
+        }
+        
+        // get getfact 
+        function getfact(){
+        xhr = new XMLHttpRequest();
+        console.log(xhr);
+        console.log(xhr.readyState);
+        xhr.open("get","http://numbersapi.com/"+number.value+urlAddon,true);
+        xhr.onload = function(){
+            if(xhr.status == 200 && number.value !="" ){
+                console.log(xhr.responseText);
+                document.getElementById("factText").innerHTML = this.responseText;
+            }
+            
+             
+          }
+          xhr.send();
+          xhr.onerror = function(){
+            document.getElementById("factText").innerHTML = "can't load fact!";
+          };
+         
+    }
+    </script>
+</body>
+</html>

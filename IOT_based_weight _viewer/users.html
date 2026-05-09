@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users</title>
+
+    <style>
+
+        *{
+            margin:0px;
+            padding:0px;
+        }
+        body{
+            scroll-behavior: smooth;
+            transition:100ms;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* background: #536976; */
+            background: darkslategrey;
+            overflow-x:hidden ;
+            margin-bottom:200px;
+            margin-top:50px;
+        }
+        .highlight{
+            color: orangered;
+            padding:10px;
+            text-align: center;
+            font-size:25px;
+            
+        }
+        .currentPage {
+            background: orangered;
+            text-align: center;
+            color: #FFF;
+        }
+        header>h1{
+            font-size:18px;
+            color:white;
+            display:inline;
+            text-align: center;
+        }
+        header{
+            border-radius: 15px;
+            background:#000;
+            width: 400px;
+            padding:20px;
+            margin: auto;
+            text-align: center;
+            margin-top:30px;
+        }
+        .container{
+            width:70%;
+            margin:auto;
+        }
+
+        nav a{
+            text-decoration: none;
+            color: white;
+            background: #928dab;
+            padding:5px;
+            border-radius: 5px;
+            transition: 1s;
+            transition-timing-function: linear;
+        }
+        nav li{
+            transition: 200ms;
+            transition-timing-function: ease-in-out;
+            margin-right: 10px;
+        }
+       nav ul{
+            justify-content: center;
+            text-align: center;;
+            /* display:grid;
+            grid-template-columns: 1fr 1fr 2fr 2fr; */
+            display:flex;
+            margin-top:30px;
+            list-style: none;
+        }
+        nav li:hover{
+            transform: scale(1.1);
+        }
+
+        @media(max-width:450px) {
+        input[type="text"],.temp,.height,.weight,.bmi, header{
+            width:250px;
+        }
+        header{
+            padding:10px 5px;
+        }
+        nav ul{
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .getbtn input:hover,.setbtn input:hover{
+        transform: scale(1);
+    }
+    .getbtn input:active,.setbtn input:active{
+        transform: scale(1.1);
+    }
+       
+        
+    }
+    .search{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 20px;
+    }
+
+    #search{
+        padding:20px;
+        outline: none;
+        font-size: 18px;
+        font-weight: bolder;
+        border: 2px solid #acb6e5;
+        }
+    .user-list{
+        padding: 20px;
+        list-style-type: none;
+        background-color: white;
+        color: black;
+    }
+    .user-list li{
+        padding:20px;
+        border:1px black solid;
+        margin: 20px 0px;
+        position: relative;
+        background-color: #f4f4f4;
+    }
+    .user-list button{
+        position:absolute;
+        top:2px;
+        right: 2px;
+        background-color:red;
+        color: white;
+        outline: none;
+        border: none;
+        padding: 5px;
+        font-weight:  bolder;
+        font-size: 18px;
+
+    }
+    .user-list p{
+        margin-bottom: 5px;
+        border-bottom: lightgray solid 1px;
+        padding:5px 0px;
+    }
+    
+    .msg{
+        background:rgba(240, 234, 234, 1.0);
+        border: 2px solid #acb6e5;
+        min-height:150px;
+        margin:auto;
+        transition: 700ms;
+        visibility: hidden;
+        position: fixed;
+        top: 15%;
+        left:25%;
+        text-align: center;
+        z-index: 2;
+        font-size: 30px;
+        font-weight: bolder;
+        overflow: hidden;
+     }
+     .error{
+        color:red;
+     }
+     .success{
+        color:green;
+     }
+     .sub-div{
+         display: flex;
+         padding: 15px;
+         align-items: center;
+         justify-content: center;
+     }
+     .msg-input{
+         margin: 10px;
+         padding: 5px;
+         width:40px;
+         background: #4364f7;
+         color: white;
+         outline: none;
+         border: none;
+     }
+    </style>
+</head>
+<body>
+
+    <div>
+        <header >
+            <span class="highlight">Users Measurements</span><h1> And Data</h1>
+        </header>
+    </div>
+
+    <nav class="container">
+        <ul>
+            <li>  <a  href="index.html">HOME</a></li>
+
+            <li>  <a class = "currentPage" href="index.html">USERS</a></li>
+
+            <li>  <a href="index.html">ABOUT</a></li>
+
+            <li>  <a target="blank" href="index.html">BUILT BY</a></li>
+        </ul>
+        <div class="search">
+         <input type="text"placeholder="search user" id="search">
+       </div>
+    </nav>
+    <main>
+        <div class="msg" id="msg">
+          
+        </div>
+        <ul id="users" class="container user-list">
+            <li> 
+                <p name="username">Name: HASSAN SHERIFF</p>
+                <p>Temperature: 3  &deg;c</p>
+                <p>Height: 3m</p>
+                <p>Weight: 3kg</p>
+                <p>BMI: 3kg/&#13217;</p>
+                <p>matric number: NULL</p>
+                <p>Register date: 15/3/2022</p>
+                <button class="delBtn">X</button>
+                                
+            </li>
+            <li> 
+                <p name="username">Name: hammed  segun </p>
+                <p>Temperature: 2  &deg;c</p>
+                <p>Height: 2m</p>
+                <p>Weight: 2kg</p>
+                <p>BMI: 2kg/&#13217;</p>
+                <p>matric number:NULL</p>
+                <p>Register date: 16/3/2022</p>
+                <button class="delBtn">X</button>
+                
+            </li>
+            <li> 
+                <p name="username">Name: kenny lee</p>
+                <p>Temperature: 3  &deg;c</p>
+                <p>Height: 3m</p>
+                <p>Weight: 3kg</p>
+                <p>BMI: 3kg/&#13217;</p>
+                <p>matric number:NULL</p>
+                <p>Register date: 16/3/2022</p>
+                <button class="delBtn">X</button>
+                
+            </li>
+            <li> 
+                <p name="username">Name: larry page</p>
+                <p>Temperature: 8  &deg;c</p>
+                <p>Height: 8m</p>
+                <p>Weight: 8kg</p>
+                <p>BMI: 8kg/&#13217;</p>
+                <p>matric number:015567364336</p>
+                <p>Register date: 16/3/2022</p>
+                <button class="delBtn">X</button>
+                
+            </li>
+            <li> 
+                <p name="username">Name: larry page</p>
+                <p>Temperature: 8  &deg;c</p>
+                <p>Height: 8m</p>
+                <p>Weight: 8kg</p>
+                <p>BMI: 8kg/&#13217;</p>
+                <p>matric number:748509374773</p>
+                <p>Register date: 16/3/2022</p>
+                <button class="delBtn">X</button>
+                
+            </li>
+            <li> 
+                <p name="username">Name: Julius  ball</p>
+                <p>Temperature: 18  &deg;c</p>
+                <p>Height: 18m</p>
+                <p>Weight: 18kg</p>
+                <p>BMI: 18kg/&#13217;</p>
+                <p>matric number:53462673464589</p>
+                <p>Register date: 16/3/2022</p>
+                <button class="delBtn">X</button>
+                
+            </li>
+            <li> 
+                <p name="username">Name: barry simon</p>
+                <p>Temperature: 6  &deg;c</p>
+                <p>Height: 6m</p>
+                <p
+                >Weight: 6kg</p>
+                <p>BMI: 6kg/&#13217;</p>
+                <p>matric number:NULL</p>
+                <p>Register date: 16/3/2022</p>
+                <button class="delBtn">X</button>
+            </li>
+            <li> 
+                <p name="username">Name: larry dickson</p>
+                <p>Temperature: 6  &deg;c</p>
+                <p>Height: 13m</p>
+                <p
+                >Weight: 13kg</p>
+                <p>BMI: 13kg/&#13217;</p>
+                <p>matric number:NULL</p>
+                <p>Register date: 17/3/2022</p>
+                <button class="delBtn">X</button>
+            </li>
+    
+        </ul>
+    
+    </main>
+
+
+    
+        <script>
+            let removeit = "";
+            let mainTarget = "";
+            let isDelete = true;
+            let msg =  document.getElementById("msg");
+            let search = document.getElementById("search");
+            let usersList = document.getElementById("users");
+            search.addEventListener("keyup",searchUsers);
+            usersList.addEventListener("click",showMsg);
+            msg.addEventListener("click",deleteUser);
+
+    
+
+function searchUsers(){
+    let users = document.getElementsByName("username");
+    let searchValue = search.value.toLowerCase();
+    users.forEach((value)=>{
+        let content = value.innerText.toLowerCase();
+        if(content.toLowerCase().includes(searchValue)){
+            value.parentElement.style.display = "block";
+        }
+        else{ 
+            value.parentElement.style.display = "none";
+        }
+    })
+}
+
+
+function showMsg(e){
+    if(e.target.classList.contains("delBtn") && isDelete == true){
+        clearTimeout(removeit);
+        console.log("delete button clicked")
+        mainTarget = e.target.parentElement;
+        isDelete = false;
+        msg.style.visibility = "visible";
+        msg.classList.add("error");
+        msg.classList.remove("success");
+        msg.style.width = "50%";
+        setTimeout(()=>
+        msg.innerHTML = '<p>Delete User?</p><div class="sub-div"><input type="button"class = "msg-input yes" value="YES"><input class="msg-input"type="button" value="NO"></div>',300);
+        msg.style.padding="20px";
+        msg.style.visibility = "visible";
+    }
+}
+
+
+function deleteUser(e){
+    if(e.target.classList.contains("yes")){
+        clearTimeout(removeit);
+        let usersList = document.getElementById("users");
+        let dataBackup = usersList.innerHTML;
+        usersList.removeChild(mainTarget);
+        let sendData = usersList.innerHTML;
+        console.log(sendData);
+        console.log("next is backup data");
+        console.log(dataBackup);
+        isDelete = true;
+        console.log("okay");
+        msg.style.transition = "400ms";
+        msg.innerText = "";
+        msg.style.padding = "0px";
+        msg.style.width = "0vw";
+        msg.style.visibility = "hidden";
+        xhr = new XMLHttpRequest();
+        xhr.open("POST","/deleteuser",true);
+        xhr.onload = function(){
+            if(this.status == 200 && this.responseText == "okay"){
+                msg.style.visibility = "visible";
+                msg.classList.remove("error");
+                msg.classList.add("success");
+                msg.style.width = "50%";
+                setTimeout(()=>
+                msg.innerHTML = 'User deleted Sucessfully',400)
+                msg.style.padding="10px";
+                msg.style.visibility = "visible";
+                setTimeout(()=>{
+                    msg.style.transition = "400ms";
+                    msg.innerText = "";
+                    msg.style.padding = "0px";
+                    msg.style.width = "0vw";
+                    msg.style.visibility = "hidden";
+                },2000)
+            }
+            else{
+                console.log("error loading")
+                usersList.innerHTML = dataBackup;
+                usersList.innerHTML = dataBackup;
+                msg.style.visibility = "visible";
+                msg.classList.add("error");
+                msg.classList.remove("success");
+                msg.style.width = "50%";
+                setTimeout(()=>
+                msg.innerHTML = 'Error deleteing User',400)
+                msg.style.padding="10px";
+                msg.style.visibility = "visible";
+                removeIt =  setTimeout(()=>{
+                    msg.style.transition = "400ms";
+                    msg.innerText = "";
+                    msg.style.padding = "0px";
+                    msg.style.width = "0vw";
+                    msg.style.visibility = "hidden";
+                },2000)
+            }
+        }
+        xhr.setRequestHeader("content-type","application/x-www-form-urlencoded");
+        xhr.send(`users=${sendData}`);
+    }
+    else{
+        msg.style.transition = "400ms";
+        msg.innerText = "";
+        msg.style.padding = "0px";
+        msg.style.width = "0vw";
+        msg.style.visibility = "hidden";
+        console.log("notokay");
+        isDelete = true;
+    }
+}
+
+
+        </script>
+    
+</body>
+</html>

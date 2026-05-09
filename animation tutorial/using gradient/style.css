@@ -1,0 +1,39 @@
+*{
+    padding: 0;
+    margin:0;
+}
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding:10px;
+    box-sizing: border-box;
+}
+.conic-box{
+    margin:50px auto;
+    height:100px;
+    width: 100px;
+    border-radius: 50%;
+    background: conic-gradient(red 5% 20%, blue 25% 50%, orange 55% 75%, green 80% 90%);
+
+
+}
+
+.lin-grad{
+    height:50px;
+    margin:50px auto;
+    text-align: center;
+    width:100%;
+    border: 1px solid black;
+    /* background: linear-gradient(-90deg, rgb(86, 86, 201), rgb(110, 172, 110)) ; */
+
+    /* background: linear-gradient(-90deg, red 0%, green 25%, yellow 50%, black 75%, blue 100%) ; */
+    background: linear-gradient(-90deg,red 0 25%, orange 50%, gray ) no-repeat  ;
+    /* background-position: center -10px; */
+    /* background-repeat: no-repeat;
+    background-color: rgba(81, 72, 72, 0.9);
+    background-size: cover;
+    background-clip: border-box; */
+   
+}
+
+
+

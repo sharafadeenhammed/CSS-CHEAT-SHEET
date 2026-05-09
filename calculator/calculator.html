@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>calculator</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+	<header class="container" id="output-area">
+		<div style="position: relative;">
+			<p id="init">deg</p>
+			<div class="value">
+				<p id="problem" value = "0"></p>
+				<p id="result" value = "0"></p>
+			</div>
+		</div>
+	</header>
+	<section class="container" id="button">
+		<ul class="digits">
+			<ul class="num-row">
+				<li><input id="clr" type="button" value="AC"></li>
+				<li><input style="visibility: hidden;" class="btn" type="button"></li>
+				<!-- <li><input class="btn" type="button" value=)></li> -->
+				<li><button class="btn" type="button" value=**>^</button></li>
+
+			</ul>
+			<ul class="num-row">
+				<li ><input class="btn" type="button" value="1"></li>
+				<li><input class="btn" type="button" value="2"></li>
+				<li><input class="btn" type="button" value="3"></li>
+
+			</ul>
+			<ul class="num-row">
+				<li ><input class="btn" type="button" value="4"></li>
+				<li><input class="btn" type="button" value="5"></li>
+				<li><input class="btn" type="button" value="6"></li>
+
+			</ul>
+			<ul class="num-row">
+				<li><input class="btn" type="button" value="7"></li>
+				<li><input class="btn" type="button" value="8"></li>
+				<li><input class="btn" type="button" value="9"></li>
+
+			</ul>
+			<ul class="num-row">
+				<li><input class="btn" type="button" value="."></li>
+				<li><input class="btn" type="button" value="0"></li>
+				<li><input id="equal" type="button" value="="></li>
+
+			</ul>
+			
+
+		</ul>
+		<ul class="operator">
+			<ul>
+				<li><input id="del" type="button" value="C"></li>
+				<li><input class="btn" type="button" value="+"></li>
+				<li><button class="btn" type="button" value="*">&times;</button></li>
+				<li><input class="btn" type="button" value="-"></li>
+				<li><input class="btn" type="button" value="/"></li>
+				<!-- <li><input class="btn" type="button" value="^"></li> -->
+
+			</ul>
+		</ul>
+	</section>
+
+	<script type="text/javascript" src="main.js"></script>
+
+</body>
+</html>

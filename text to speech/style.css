@@ -1,0 +1,22 @@
+*{
+	padding:0px;
+	margin:0px;
+}
+body{
+	position: relative;
+	background: #000;
+}
+img{
+	position: absolute;
+	left:25%;
+	/*top:40px;*/
+	margin:50px 0px;
+	width:50%;
+	background: #f4f4f4;
+	border:solid 1px black;
+
+}
+.container {
+	width: 70%;
+	margin: auto;
+}

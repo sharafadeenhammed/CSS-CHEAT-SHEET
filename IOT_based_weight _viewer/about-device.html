@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPDATE | WiFi</title>
+    <style>
+        *{
+            margin:0px;
+            padding:0px;
+        }
+        body{
+            scroll-behavior: smooth;
+            transition:100ms;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* background: #536976; */
+            background: darkslategrey;
+            overflow-x:hidden ;
+            margin-bottom:200px;
+            margin-top:50px;
+        }
+        .highlight{
+            color: orangered;
+            padding:10px;
+            text-align: center;
+            font-size:25px;
+            
+        }
+        .currentPage {
+            background: orangered;
+            text-align: center;
+            color: #FFF;
+        }
+        header>h1{
+            font-size:18px;
+            color:white;
+            display:inline;
+            text-align: center;
+        }
+        header{
+            border-radius: 15px;
+            background:#000;
+            width: 400px;
+            padding:20px;
+            margin: auto;
+            text-align: center;
+            margin-top:30px;
+        }
+        .container{
+            width:70%;
+            margin:auto;
+        }
+       nav a{
+            text-decoration: none;
+            color: white;
+            background: #928dab;
+            padding:5px;
+            border-radius: 5px;
+            transition: 1s;
+            transition-timing-function: linear;
+        }
+        nav li{
+            transition: 200ms;
+            transition-timing-function: ease-in-out;
+            margin-right: 10px;
+        }
+       nav ul{
+            justify-content: center;
+            text-align: center;;
+            display:flex;
+            margin-top:30px;
+            list-style: none;
+        }
+        nav li:hover{
+            transform: scale(1.1);
+        }
+       .output{
+           color: #fff;
+           margin-top:20px;
+           margin-bottom:30px ;
+           box-sizing: border-box;
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+       }
+       .temp{
+        border: 2px solid #acb6e5;
+        border-radius: 15px;
+        padding:10px;
+        width: 400px;
+        background: #185a9d;
+        /* background: #000; */
+
+        margin-top: 20px;
+        margin-bottom: 20px;
+       }       
+       .height{
+        border: 2px solid #acb6e5;        border-radius: 15px;
+        padding:10px;
+        width: 400px;
+        background: #ffa751;
+        /* background: #000; */
+        margin-top: 20px;
+        margin-bottom: 20px;
+       }
+       .weight{
+        border: 2px solid #acb6e5;
+        border-radius: 15px;
+        width: 400px;
+        padding:10px;
+        background: #9733ee;
+        /* background: #000; */
+        margin-top: 20px;
+
+        margin-bottom: 20px;
+       }
+       .bmi{
+        border: 2px solid #acb6e5;
+        border-radius: 15px;
+        width: 400px;
+        background: #61045f;
+        /* background: #000; */
+        padding:10px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+       }
+       .temp p,.bmi p,.height p,.weight p{
+        display:inline;
+       }
+
+       .input{
+           display:flex;
+           flex-direction: column;
+           box-sizing: border-box;
+           align-items: center;
+       }
+       label{
+        margin-top:30px;
+        color:#fff;
+        font-weight:bolder;
+        font-size: 25px;
+        text-align: left;
+    }
+    input[type="text"]{
+        margin-top :10px;
+        margin-bottom:10px;
+        padding: 12px 5px;
+        font-size: 18px;
+        width: 300px; 
+        outline:none;
+        border:none;
+        border-radius:10px ;
+        transition:200ms;
+        transition-timing-function: linear;
+    }
+
+    input[type="text"]:focus{
+        transform: scale(1.05);
+         border: 3px solid #ba8b02;
+
+    }
+    .getbtn, .setbtn{
+        display: flex;
+        flex-direction: column;
+        width: 200px;
+        
+       
+        
+    }
+
+    .stopAnimate{
+        visibility: hidden;
+        animation-play-state: paused;
+    }
+    
+    .annim{
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        width: 200px;
+        align-items: center;
+        justify-content: center;
+       
+    }
+    .annim>div{
+        animation-name:animate;
+        animation-duration: 700ms;
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+        background: rgba(175,182,229,0.4);
+        border-top:blue solid 3px;
+        border-bottom:#f00 solid 3px;
+        border-left: green solid 3px;
+        border-right: yellow solid 3px;
+        border-radius:50% 50% 50% 50% ;
+        width: 20px;
+        height: 20px;
+    }
+    @keyframes animate {
+    0% {}
+    25%{transform: rotate(90deg);}
+    50%{transform: rotate(180deg);}
+    75%{transform: rotate(270deg);}
+    100%{transform: rotate(360deg);}
+}
+    .getbtn input,.setbtn input{
+        font-weight: bolder;
+        font-size: 18px;
+        color: white;
+        border:none;
+        border-radius: 30px;
+        outline:none;
+        padding: 20px 3px;   
+        background-color: #ba8b02;
+        transition:200ms;
+        transition-timing-function: linear;
+    }
+
+    .getbtn input:hover,.setbtn input:hover{
+        transform: scale(1.1);
+    }
+
+    #errInfo{
+        background: rgba(175,182,229,0.4);
+        border: 2px solid #acb6e5;
+        padding:8px;
+        font-weight: bolder;
+        font-style: italic;
+        color:#f00;
+        font-size:20px;
+        min-height: 30px;
+        visibility: hidden;
+    }
+    #errInfo span{
+        color:yellow;
+        font-size: 23px;
+        font-style: normal;
+    }
+
+    @media(max-width:450px) {
+        input[type="text"],.temp,.height,.weight,.bmi, header{
+            width:250px;
+        }
+        header{
+            padding:10px 5px;
+        }
+        nav ul{
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .getbtn input:hover,.setbtn input:hover{
+        transform: scale(1);
+    }
+    .getbtn input:active,.setbtn input:active{
+        transform: scale(1.1);
+    }
+       
+        
+    }
+     .success{
+        background:rgba(240, 234, 234, 1.0);
+        border: 2px solid #acb6e5;
+        width: 0px;
+        min-height:75px;
+        margin:auto;
+        transition: 700ms;
+        visibility: hidden;
+        position: fixed;
+        top: 15%;;
+        left:25%;
+        text-align: center;
+        z-index: 2;
+        font-size: 30px;
+        font-weight: bolder;
+        /* padding:20px; */
+        color:green;
+     }
+     .error{
+        background:rgba(240, 234, 234, 1.0);
+        border: 2px solid #acb6e5;
+        width: 0px;
+        min-height:75px;
+        margin:auto;
+        transition: 700ms;
+        visibility: hidden;
+        position: fixed;
+        top: 15%;
+        left:25%;
+        text-align: center;
+        z-index: 2;
+        font-size: 30px;
+        font-weight: bolder;
+        color:red;
+
+     }
+    </style>
+</head>
+<body id="top">
+    <div>
+         <p id="msg" class=""></p>
+    </div>
+    <div>
+        <header >
+            <span class="highlight">About Device And </span><h1>Device Settings</h1>
+        </header>
+    </div>
+
+    <nav style="margin-bottom: 40px;" class="container">
+        <ul>
+            <li>  <a  href="index.html">HOME</a></li>
+
+            <li>  <a href="users.html">USERS</a></li>
+
+            <li>  <a class = "currentPage"  href="about-device.html">ABOUT</a></li>
+
+            <li>  <a target="blank" href="builtby.html">BUILT BY</a></li>
+
+        </ul>
+    </nav>
+
+
+    <!-- <a href=""></a> -->
+
+    
+        
+        <div>
+        <p style="color: #fff;margin: auto;text-align: center;"> Click Here to Update Wifi</p>
+        <div style="margin-top:10px;"   class="container setbtn" >
+            <input id="btn" value="UPDATE WiFi" type="button" href="update.html">
+        </div>
+        </div>
+        <br>
+
+        <div>
+            <p style="color: #fff;margin: auto;text-align: center;"> Click Here to Update Router</p>
+            <div style="margin-top:10px;"   class="container setbtn" >
+                <input id="routerBtn" value="UPDATE ROUTER" type="button" href="updaterouter.html">
+            </div>
+            </div>
+
+            <br>
+            <br>
+    
+    <p style="margin:auto; width:80%;color: #000;margin: auto;text-align: justified; padding: 20px;background-color: #fff;">
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Odit eos excepturi aperiam voluptatum veritatis, maxime dicta officia modi veniam cumque fugit sequi aliquid voluptate reprehenderit vel et quo deleniti laborum impedit quam dolore hic? Inventore dolorum recusandae debitis? Alias sunt vel dolorum et ad fuga officiis veritatis sequi nihil maiores. Dignissimos animi sed veniam provident impedit perspiciatis perferendis deserunt quas adipisci culpa consectetur in cumque nulla, rerum quasi laborum, nisi iure optio a temporibus ipsum unde! Nisi laboriosam optio illo tempora! Earum rerum aperiam error in nisi possimus eos harum fuga repellat est! Perferendis mollitia quae saepe, quaerat animi iusto, labore excepturi magnam officia tenetur pariatur odio! Eum qui voluptas fugiat, cum doloribus eligendi delectus eveniet animi nihil sunt nisi incidunt non dolor laborum, neque dolores. Facilis culpa voluptate facere atque vel architecto aliquam pariatur tempora repellendus, a deserunt suscipit labore accusamus fuga veniam! Cupiditate assumenda qui ipsam iure, vero veritatis veniam blanditiis adipisci architecto eaque reprehenderit ratione voluptates laudantium sit officiis molestiae natus atque sint voluptatem. Cumque repudiandae harum dolor commodi error, ea molestias dicta, natus ipsum odit illo. Laboriosam architecto eos nobis non id beatae obcaecati magnam cupiditate cum enim rerum nesciunt maxime commodi inventore officiis numquam, temporibus minus doloribus atque ullam ratione porro, molestias, voluptatem adipisci. Amet pariatur quae magnam exercitationem sint, hic repellendus tempore ducimus fuga. Nisi tempore quis hic repellat neque, laudantium at, dignissimos quas dolorum voluptatibus dolor assumenda alias error numquam, voluptatem placeat obcaecati? Magnam libero ad, quos nulla quae quaerat tempore atque voluptate expedita? Sed minima sapiente eos delectus accusantium beatae saepe deleniti cupiditate perspiciatis. Perferendis facilis excepturi beatae, nihil, iure ipsa, voluptate eveniet repudiandae magnam quis voluptatibus aperiam dolorum suscipit unde dolorem consequatur praesentium tenetur facere distinctio quos. Eligendi deserunt, illo vitae delectus aspernatur iste molestias inventore minima quod? Enim, illo hic veniam iusto, id deserunt fugit eaque dolor dicta, aspernatur perferendis nulla. Veritatis aliquam sunt vero nam quibusdam ipsa similique in exercitationem est hic deleniti, temporibus et ducimus ipsum. Ducimus reiciendis ea debitis voluptatum iste, ad quidem culpa ipsa placeat fugiat magni. Consequuntur excepturi, omnis laboriosam distinctio est illo perspiciatis alias ad aut quibusdam accusantium cupiditate labore expedita maiores quod sequi obcaecati officiis ducimus et ullam facere ut earum mollitia. Eius autem aliquid velit nam alias saepe dolor eum cum quas amet, temporibus beatae fugiat sunt rerum quia veritatis sit modi libero in dicta sed iste magnam animi nobis! Totam cumque eius deleniti soluta, culpa quos, est, consequatur unde officia sit omnis rerum similique ratione! Ut, doloremque iste? Illum dolorum libero quasi deserunt nihil corrupti placeat numquam modi ipsa accusantium magni facere itaque vel voluptatibus tenetur asperiores sequi repellendus, exercitationem cumque. Quo nostrum consequatur nemo placeat praesentium quasi repellendus molestiae asperiores ipsam voluptas tempora mollitia quidem, dicta natus debitis minus quod est error eveniet modi deleniti? Amet reprehenderit ratione minus provident quidem mollitia omnis cum assumenda, cumque quos dolore non magnam nisi vitae obcaecati fuga dignissimos quisquam quaerat quo et sit! Quod voluptate et ipsam tempora esse, tenetur sit dignissimos, qui nostrum, neque accusantium. Recusandae sunt voluptates dolorum quisquam id! Ducimus aut reiciendis fuga vero sequi libero nesciunt repudiandae possimus similique sit consequatur voluptatibus quaerat atque quibusdam, animi iste. Ipsa, facere sunt aliquam vel repellendus pariatur voluptatem aperiam deserunt nemo, dicta perspiciatis cupiditate nisi neque modi eveniet unde? Omnis amet id minus nobis. Dolor, aperiam voluptas, ratione voluptates consequuntur sequi praesentium id enim aliquid tempora a, neque magni consectetur corporis ipsum repellendus perferendis. Alias quasi laboriosam sequi sapiente suscipit veniam modi quidem nobis perspiciatis dolorem, aperiam distinctio quo reiciendis error praesentium. In quae quisquam architecto a blanditiis adipisci, quidem explicabo doloribus. Tempore vel, ea expedita consequatur veritatis totam tempora aliquam minus amet perferendis accusamus et ab quia temporibus nam alias voluptates ipsam quasi. Ratione dignissimos sequi aliquid velit alias, esse cum vitae doloremque autem consequatur repudiandae iusto ab excepturi nemo deleniti placeat, distinctio nam eaque illum itaque accusamus perferendis nisi? In totam vitae aspernatur labore necessitatibus quo repellat expedita repudiandae officia maiores ipsam autem, praesentium natus reiciendis blanditiis iure voluptatibus, adipisci sequi cupiditate. Exercitationem ipsum eum ut nobis repudiandae molestiae maiores modi quas porro, fugiat perferendis quia consequuntur perspiciatis veritatis eius beatae nam cupiditate velit tenetur. Quibusdam similique nesciunt laudantium iusto, neque eligendi, saepe voluptas eveniet autem tempora fugiat deleniti voluptatem sequi veniam! Alias voluptas sed asperiores at beatae, porro maiores facilis ipsam placeat rerum. Nemo amet architecto totam vel, at sint quibusdam aliquid. Quo reiciendis distinctio unde ea itaque. Ratione et quo maiores natus modi eum quae at temporibus impedit saepe eveniet, blanditiis quos quibusdam! Dignissimos ipsa aliquid corrupti ab sunt suscipit eveniet? Expedita ut voluptas reprehenderit corporis aliquam earum harum laudantium ipsa alias possimus eligendi voluptatum repudiandae quos ducimus, qui minima eaque consequuntur eius eum cumque tempora culpa quidem dolorem. Vitae voluptate eum nulla consequatur fugiat sed debitis error, nisi quos? Nesciunt reprehenderit assumenda ut id eius, sint facilis sapiente maiores mollitia illo. Harum sint, atque assumenda esse aspernatur veritatis deserunt mollitia consequatur voluptatibus officia natus fugit id non quam odio obcaecati earum qui? Quaerat, quo beatae nihil quisquam reprehenderit laborum voluptatem nostrum necessitatibus nisi dignissimos dolore saepe pariatur nesciunt rerum minima fugit error! Voluptatum error eum, dolores, facilis magni saepe tempora dolorum ipsum maxime perferendis quaerat minus recusandae corrupti odio, quia laboriosam libero. Aliquam explicabo doloremque ratione asperiores obcaecati voluptatum perspiciatis, expedita, commodi ab soluta eum similique incidunt cupiditate? Similique dolores expedita corporis doloribus. Aspernatur aliquid possimus labore ratione saepe amet quaerat nam, sequi architecto quibusdam eum totam molestiae et facere fuga libero, deleniti cumque asperiores nihil numquam? Tenetur rem cumque vero dolore fugit, voluptatum ad iste ea, neque in consequuntur labore provident sit? Eligendi, incidunt odit consequuntur iste corrupti est fuga sunt quaerat ipsa nisi, facilis eveniet totam nostrum quos perferendis. Doloremque vero pariatur iure hic quia possimus, architecto blanditiis? Obcaecati dolore aspernatur labore, accusamus ea fugiat alias omnis officia reprehenderit illum beatae odio unde expedita quasi eius cumque? Voluptate magnam accusantium repudiandae nemo cumque veniam dicta obcaecati. Officia unde praesentium quis nulla laudantium voluptatibus, veniam consequuntur!
+    </p>
+
+
+
+    
+
+    </body>
+    <script>
+        let btn = document.getElementById("btn");
+        let routerBtn = document.getElementById("routerBtn");
+        btn.addEventListener("click",reroute);
+        routerBtn.addEventListener("click",routerPage);
+
+
+        function reroute(e){
+            window.location.href = "update.html";            
+        }
+
+        function routerPage(){
+            window.location.href = "routerpage.html";
+        }
+    </script>
+    </html>

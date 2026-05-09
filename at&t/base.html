@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Screen</title>
+  <link rel="icon" type="image/x-icon" href="./assets/img/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-white py-[100px]">
+
+  <main>
+    <div
+      class="md:min-h-screen md:w-[450px] w-full md:border-2 border-slate-300 md:px-10 p-5 rounded-3xl md:mx-auto mb-10">
+
+      <img src="./assets/svg/at&tlogo.svg" class="block h-[50px] mx-auto mb-10 mt-7" alt="">
+      <!-- slide 1 -->
+      <div class="block" id="slide-1">
+        <h2 class="text-3xl font-bold text-center mb-1">Sign in</h2>
+        <h2 class="text-2xl font-bold text-center mb-10">to access AT&T and Currently.com</h2>
+
+        <div>
+          <label class="block font-bold text-[14px] mb-2 text-slate-700" for="email"> User ID </label>
+          <input id="email" class="border-2 px-3 border-slate-300 w-full h-[50px] rounded-xl outline-none" type="text"
+            name="email" id="email">
+          <p id="email-error"
+            class="border-box text-[14px] h-0 text-red-500 text-[12px] mt-2 transition-all duration-300 ease-in-out">
+          </p>
+          <button id="next"
+            class="w-full my-7 hover:bg-[#007ae2] transition-all duration-200 ease-in-out rounded-3xl h-[50px] bg-[#0057b8] text-white text-center font-bold text-[16px]">
+            Continue
+          </button>
+          <p class="text-start mb-5 cursor-pointer hover:underline text-[#0057b8] font-bold text-[16px] ">
+            Forgot user ID?
+          </p>
+          <p class="text-start mb-5 cursor-pointer hover:underline text-[#0057b8] font-bold text-[16px] ">
+            Don't have a user ID? Create one now
+          </p>
+          <!-- <p class="text-start mb-10 cursor-pointer hover:underline text-[#0057b8] font-bold text-[16px] ">
+            Pay without signing in
+          </p> -->
+          <!-- <div class="flex relative w-full mb-10 border-b-2 border-slate-300 justify-between items-center ">
+            <p class="absolute left-[50%] bg-white p-5 translate-x-[-50%] font-bold text-[14px] ">OR</p>
+          </div> -->
+
+          <!-- <button
+            class="w-full rounded-3xl h-[50px] hover:border-[#007ae2] transition-[background] duration-200 ease-in-out hover:bg-[#007ae2] hover:text-white bg-transaprent text-[#0057b8] text-center font-bold text-[16px] border-2 border-[#0057b8] mb-10">
+            Sign in with myAT&t app
+          </button> -->
+        </div>
+      </div>
+      <!-- slide 2 -->
+      <div id="slide-2" class="hidden">
+        <h2 class="text-3xl font-bold text-center mb-7">Welcome</h2>
+        <!-- <h2 class="text-2xl font-bold text-center mb-10">to myAT&T</h2> -->
+        <div id="prev" class="cursor-pointer flex mx-auto items-center justify-center w-full mb-10">
+          <div id="back-icon"
+            class="h-[30px] hover:bg-black hover:text-white w-[30px] rounded-full border-2 border-black flex items-center justify-center cursor-pointer mr-3">
+            <i class="fa fa-arrow-left text-[15px]"></i>
+          </div>
+          <p id="email-value" class="text-[18px]"></p>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[14px] mb-2 text-slate-700" for="password"> Password <span
+              id="password-dot"
+              class=" transition transition-all duration-300 inline-block bg-red-500 rounded-full h-[6px] w-[0px]  ml-3"></span>
+          </label>
+
+          <div class="border-2 relative border-slate-300 w-full p-1 h-[50px] rounded-xl outline-none">
+            <input id="password" class="pl-2 border-none h-full w-full outline-none" type="password" name="email"
+              id="email">
+
+            <p id="toogle-show-password" class="absolute right-[10px] top-[50%] translate-y-[-50%] cursor-pointer">Show
+            </p>
+          </div>
+
+          <p id="password-error"
+            class="border-box text-[14px] h-0 text-red-500 text-[12px] mt-2 transition-all duration-300 ease-in-out">
+          </p>
+          <button id="next"
+            class="w-full my-7 hover:bg-[#007ae2] transition-all duration-200 ease-in-out rounded-3xl h-[50px] bg-[#0057b8] text-white text-center font-bold text-[16px]">
+            Sign in
+          </button>
+          <p class="text-start mb-5 cursor-pointer hover:underline text-[#0057b8] font-bold text-[16px] ">
+            Forgot user password?
+          </p>
+          <!-- <p class="text-start mb-10 cursor-pointer hover:underline text-[#0057b8] font-bold text-[16px] ">
+            Pay without signing in
+          </p> -->
+          <!-- <div class="flex relative w-full mb-10 border-b-2 border-slate-300 justify-between items-center ">
+            <p class="absolute left-[50%] bg-white p-5 translate-x-[-50%] font-bold text-[14px] ">OR</p>
+          </div> -->
+
+          <!-- <button
+            class="w-full rounded-3xl h-[50px] hover:border-[#007ae2] transition-[background] duration-200 ease-in-out hover:bg-[#007ae2] hover:text-white bg-transaprent text-[#0057b8] text-center font-bold text-[16px] border-2 border-[#0057b8] mb-10">
+            Sign in with myAT&t app
+          </button> -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full">
+    <div class="flex md:flex-row flex-col w-full md:justify-center md:items-center md:pl-0 pl-5 ">
+      <p
+        class="text-slate-500 hover:underline hover:text-[#0057b8] cursor-pointer font-normal text-[14px] md:my-5 md:mr-5 my-3">
+        Legal Policy center
+      </p>
+      <p
+        class="text-slate-500 hover:underline hover:text-[#0057b8] cursor-pointer font-normal text-[14px] md:my-5 md:my-5 md:mr-5 my-3">
+        Privacy Policy
+      </p>
+      <p
+        class="text-slate-500 hover:underline hover:text-[#0057b8] cursor-pointer font-normal text-[14px] md:my-5 md:my-5 md:mr-5 my-3">
+        Terms of use
+      </p>
+      <p
+        class="text-slate-500 hover:underline hover:text-[#0057b8] cursor-pointer font-normal text-[14px] md:my-5 md:my-5 md:mr-5 my-3">
+        Accesibility
+      </p>
+      <div
+        class="flex items-center hover:underline cursor-pointer font-normal text-[14px] md:my-5 md:my-5 md:mr-5 my-3">
+        <img src="./assets/img/checktimes.png" class="inline-block mr-1 h-[14px]" alt="">
+        <p class="text-slate-500 hover:text-[#0057b8]">
+          Your privacy choices
+        </p>
+
+      </div>
+    </div>
+  </footer>
+  <p class=" md:pl-0 pl-5 text-slate-500 md:text-center font-normal text-[14px] text-[14px] ">Copyright © 2024 AT&T.
+    Intelectual Property.All
+    rights reserved.
+  </p>
+
+</body>
+<script src="./script.js"></script>
+
+</html>

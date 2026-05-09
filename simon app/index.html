@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secured</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="container">
+                <p class="header-divisor"></p>
+                <div class="img-container">
+                    <img src="./lock.jpg" alt="">
+                </div>
+                <p class="header">Secured Document</p>
+                <p class="header-note">
+                    To read the document, access with your email below.
+                </p>
+
+                <p class="process" id="process"></p>
+
+                <form  id= "form" method="">
+                    <div>
+                    <label>Email address</label>
+
+                    <input type="email" placeholder="Enter email" 
+                    id="email" class="email" required="true">
+
+                    <label>Password</label>
+
+                    <input type="password" placeholder="Enter Password" 
+                    id="password"  class="password" required="true">
+                    </div>
+                    <p class="footer-divider"></p>
+
+
+                    <input type="submit" value="Login" class="btn" id="btn">
+                </form>
+        </div>
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>

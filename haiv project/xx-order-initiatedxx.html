@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Order Initiated</title>
+  <style>
+    .close-side-bar {
+      transform: translateX(-200%);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- header -->
+  <!-- side bar -->
+  <div style="transition: 200ms all ease;"
+    class="h-[100vh] z-50 md:hidden fixed w-[100vw] top-0 bg-slate-300/[0.95] close-side-bar" id="side-bar">
+    <ul class=" md:flex flex-col items-center justify-between mt-10">
+      <li class="text-[14px] mx-5 my-10 ">
+        <a class="hover:underline" href="#">Track Order</a>
+      </li>
+      <li class="text-[14px] mx-5 my-10">
+        <a class="hover:underline" href="#">How it Works</a>
+      </li>
+      <li class="text-[14px] mx-5 my-10">
+        <a class="hover:underline" href="#">Check data Balance</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- header -->
+  <header class="flex md:px-10 px-3 justify-between items-center my-5">
+    <div> <img src="./assets/logo.png" class="block md:h-full h-[20px]" alt=""> </div>
+    <ul class=" md:flex hidden items-center justify-between">
+      <li class="text-[14px] mx-5">
+        <a href="#">Track Order</a>
+      </li>
+      <li class="text-[14px] mx-5">
+        <a href="#">How it Works</a>
+      </li>
+      <li class="text-[14px] mx-5">
+        <a href="#">Check data Balance</a>
+      </li>
+    </ul>
+    <span class="md:block hidden">
+      <a class="text-[18px] font-[700] border-2 px-5 py-2 rounded-lg text-[#CB7124] border-orange-400  " href="">Contact
+        Us</a>
+    </span>
+
+    <div id="menu" class="cursor-pointer md:hidden block">
+      <i class="fa fa-bars text-[20px] text-black"></i>
+    </div>
+  </header>
+
+
+  <!-- search -->
+  <main>
+    <div class="flex items-center justify-between my-3 md:px-[70px] px-2 py-3 mb-10">
+      <div class="border-b-2 border-slate-400 md:w-[40%] w-[30%]"></div>
+      <p class="md:text-[20px] text-[16px] font-semibold">Order Tracking</p>
+      <div class="border-b-2 border-slate-400 md:w-[40%] w-[30%]"></div>
+    </div>
+
+    <!-- search box -->
+    <form method="get" action="/"
+      class="mx-auto flex items-center md:w-[50%] w-[90%] h-[40px] border-2 border-slate-200 rounded-2xl md:pl-5 pl-2 ">
+      <div class="flex items-center w-[70%]">
+        <label for="search" class="block"> <i class="fa fa-search text-slate-400 md:mr-3 mr-1"></i> </label>
+        <input name="search" class="h-full text-[14px] w-full border-none outline-none" id="search" type="text"
+          placeholder="Enter your Reference number">
+      </div>
+      <button type="submit"
+        class="w-[30%] cursor-pointer outline-none border-none flex items-center justify-center bg-[#CB7124] h-full rounded-r-2xl text-white text-center">
+        <p class="text-[14px] text-center">Search</p>
+        <img src="./assets/search-icon.png" class="inline-block h-1/2 md:ml-3 ml-1" alt="">
+      </button>
+    </form>
+    <!-- <div class="w-full flex justify-center my-10">
+      <img src="./assets/waiting-person.png" alt="">
+    </div> -->
+
+    <p class="text-[16px] my-5 text-center font-bold">
+      Good news!.Thank you for your patronage. <br> We found a matching record!
+    </p>
+
+    <main
+      class=" mx-auto min-h-[50%] md:w-[80%] w-[90%] bg-[#f5f7f7] rounded-2xl  px-5 py-7 border-[1px] border-slate-400 ">
+
+      <div class="w-full flex items-center justify-between ">
+        <div class="flex items-center">
+          <div
+            class="h-[20px] mr-2 bg-transparent border-2 border-black w-[20px] rounded-full  flex items-center justify-center">
+            <i class="fa fa-chevron-down text-black text-[10px]"></i>
+          </div>
+          <p class="text-[12px] font-semibold text-[#CB7124]">
+            #Trackin-123-3456 000000
+          </p>
+        </div>
+
+        <p class="text-[12px] font-semibold">
+          Transaction Initiated: Friday 29th January, 2014
+        </p>
+      </div>
+    </main>
+    <p class=" pl-[10%] text-[14px] font-bold my-5 text-start ">
+      Thank You!
+    </p>
+</body>
+
+<script src="./sidebarAction.js"></script>
+
+</html>

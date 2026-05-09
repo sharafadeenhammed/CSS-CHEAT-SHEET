@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>using this</title>
+</head>
+<body>
+    <button id="print-name">print name</button>
+
+    <script>
+         let printName = document.getElementById("print-name");
+         print-name.addEventListener("click",talker);
+        // console.log(window);
+        // console.log(this);
+        
+        function talk(lang,alt){
+            if(lang == "eng" && alt == "pidging")
+            console.log("i am ",this.name);
+        }// console.log(greetings);
+
+
+
+
+        let num  = 20;
+        let user = {
+            name:"hammed",
+            level:"learner",
+            language:"javascript",
+        
+        }
+        
+        // for(let i in user){
+        //     console.log(i);
+        // }
+        // function mylist(level,name,lang){
+        //     console.log(this)
+        //}
+        //mylist();
+    //     person = new mylist("learner","hammed","javalolo"); 
+    //     console.log(person.level);
+    //    console.log(window.user);
+        
+    
+      talker = talk.apply(user,["eng","pidging"]);
+    
+
+
+    </script>
+</body>
+</html>

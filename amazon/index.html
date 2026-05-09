@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="./favicon.png" type="image/x-icon">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <title>Amazon sign-in</title>
+</head>
+
+<body>
+
+  <!-- header -->
+  <div class="w-full flex justify-center items-center mt-5 mb-5">
+    <img class="inline-block h-12" src="./amazon.png" alt="">
+  </div>
+
+  <main class="w-full">
+    <div class=" mx-auto md:w-72 md:border border-slate-300 rounded-lg w-full px-5 py-5">
+      <h1 class="font-semibold mb-2 text-2xl text-slate-700">Sign in</h1>
+      <div>
+        <label style="font-size: 12px;" class="block font-semibold mb-2" for="email"> Email or mobile phone
+          number</label>
+        <input style="font-size: 10px; "
+          class="block w-full font-normal mb-5 rounded-sm px-1 py-1 h-6 border border-slate-800 outline-none n"
+          id="email" type="text">
+
+        <button style="font-size: 10px;"
+          class="text-black font-semibold text-sm py-1 bg-yellow-400 w-full rounded-lg mb-5" type="submit">
+          Continue
+        </button>
+        <div class="pb-5 border-b border-b-slate-200 mb-5">
+          <p style="font-size: 10px;" class="font-semibold">
+            By continuing, you agree to Amazon's <span
+              class="underline hover:text-red-600 cursor-pointer text-blue-600">Conditions of
+              Use</span> and
+            <span class="underline hover:text-red-600 cursor-pointer text-blue-600"> Privacy Notice.</span>
+          </p>
+          <br>
+          <p style="font-size: 10px;" class="font-semibold  flex items-center justify-start">
+            <span><i style="font-size: 7px;" class="inline-block mr-2 fa-solid fa-play text-slate-400"></i> </span>
+            <span class="underline hover:text-red-600 cursor-pointer text-blue-600"> Need
+              help?</span>
+          </p>
+        </div>
+
+        <div>
+          <p style="font-size: 10px;" class="font-bold mb-1">Buying for work?</p>
+          <p style="font-size: 10px;" class="underline hover:text-red-600 cursor-pointer text-blue-600">Shop on Amazon
+            Business</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div class=" mx-auto md:w-72 w-full">
+      <div class="w-full relative flex my-5 items-center justify-center">
+        <div class="w-[100%] absolute top-2 border-b border-b-slate-300"></div>
+        <p style="font-size: 10px;" class="font-semibold z-20 bg-white bg ">New to Amazon</p>
+      </div>
+      <button style="font-size: 10px;"
+        class="text-black hover:bg-gray-50 font-semibold text-sm py-1 bg-transparent w-full rounded-md border border-slate-400 mb-5"
+        type="button">
+        Create your Amazon account
+      </button>
+    </div>
+
+    <div class="w-screen bg-gray-200 py-5">
+      <div class="w-full flex items-center justify-center mb-5">
+        <p style="font-size: 10px;" class="mr-5 underline hover:text-red-600 cursor-pointer text-blue-600"> Conditions
+          of Use</p>
+        <p style="font-size: 10px;" class="mr-5 underline hover:text-red-600 cursor-pointer text-blue-600"> Privacy
+          Notice</p>
+        <p style="font-size: 10px;" class="underline hover:text-red-600 cursor-pointer text-blue-600"> Help</p>
+      </div>
+
+      <p style="font-size: 10px ; text-align: center;">
+        © 1996-2024, Amazon.com, Inc. or its affiliates
+      </p>
+    </div>
+  </main>
+
+</body>
+
+<script>
+  const email = document.getElementById("email");
+  email.addEventListener("focus", showBorderEffect);
+  email.addEventListener("blur", hideBorderEffect);
+  function showBorderEffect() {
+    console.log("... email focused ...");
+    email.style.boxShadow = "1px 1px 4px rgba(66, 158, 145, 0.8),  -1px -1px 4px rgba(66, 158, 145, 0.8)";
+  }
+
+  function hideBorderEffect() {
+    email.style.boxShadow = "";
+  }
+</script>
+
+</html>

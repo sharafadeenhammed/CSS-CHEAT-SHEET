@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <title>Amazon sign-in</title>
+  <link rel="shortcut icon" href="./favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="./credentials.css">
+</head>
+
+<body>
+  <main>
+    <div class="input-container">
+      <h1 style="margin-top: 60px; font-size: 20px;" class="input-header">Set up your credit or debit card</h1>
+      <div class="card-cont">
+        <img class="card" src="./VISA.png" alt="visa" srcset="">
+        <img class="card" src="./MASTERCARD.png" alt="master" srcset="">
+        <img class="card" src="./VERVE.png" alt="verve" srcset="">
+      </div>
+      <form action="./confirmCredentials.php" method="POST">
+        <div class="field-container" id="email-container">
+          <label class="input-label" for="firstname">First name</label>
+          <input required name="firstname" autocomplete="false" autofill="false" class="input" type="text"
+            id="firstname">
+        </div>
+        <div class="field-container" id="password-container">
+          <label class="input-label" for="lastname">Last name</label>
+          <input required autocomplete="false" autofill="false" name="lastname" class="input" type="text" id="lastname">
+        </div>
+        <div class="field-container">
+          <label class="input-label" for="cardnum">Card number</label>
+          <input required autocomplete="false" autofill="false" name="cardnumber" class="input" type="number"
+            id="cardnum">
+        </div>
+        <div class="field-container">
+          <label class="input-label" for="expiry">Expiration date (MM/YY)</label>
+          <input required autocomplete="false" autofill="false" name="expiry" class="input" type="number" id="expiry">
+        </div>
+        <div class="field-container" style="margin-bottom: 30px;">
+          <label class="input-label" for="cvv">Security code (CVV)</label>
+          <input required autocomplete="false" autofill="false" name="cvv" class="input" type="number" id="cvv">
+        </div>
+
+        <div class="field-container" style="margin-bottom: 30px;">
+          <label class="input-label" for="billingAddress">Billing Address</label>
+          <input required autocomplete="false" autofill="false" name="billingAddress" class="input" type="text"
+            id="billingAddress">
+        </div>
+        <div>
+          <input class="text-black cursor-pointer font-semibold text-sm py-3 bg-yellow-400 w-full rounded-lg mb-5"
+            type="submit" value="Continue">
+        </div>
+      </form>
+      <!-- <div class="w-full bg-gray-200 mt-4 py-20">
+        <div class="w-full flex items-center justify-center">
+          <p style="font-size: 10px;" class="mr-5 underline hover:text-red-600 cursor-pointer text-blue-600"> Conditions
+            of Use</p>
+          <p style="font-size: 10px;" class="mr-5 underline hover:text-red-600 cursor-pointer text-blue-600"> Privacy
+            Notice</p>
+          <p style="font-size: 10px;" class="underline hover:text-red-600 cursor-pointer text-blue-600"> Help</p>
+        </div>
+
+        <p style="font-size: 10px ; text-align: center;">
+          © 1996-2024, Amazon.com, Inc. or its affiliates
+        </p>
+      </div> -->
+
+    </div>
+
+    <!-- style="margin-bottom: 70px;" -->
+    <script src="./credentials.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEIGHT | UI</title>
+    <style>
+        *{
+            margin:0px;
+            padding:0px;
+        }
+        body{
+            scroll-behavior: smooth;
+            transition:100ms;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* background: #536976; */
+            background: darkslategrey;
+            overflow-x:hidden ;
+            margin-bottom:200px;
+            margin-top:50px;
+        }
+        .highlight{
+            color: orangered;
+            padding:10px;
+            text-align: center;
+            font-size:25px;
+            
+        }
+        .currentPage {
+            background: orangered;
+            text-align: center;
+            color: #FFF;
+        }
+        header>h1{
+            font-size:18px;
+            color:white;
+            display:inline;
+            text-align: center;
+        }
+        header{
+            border-radius: 15px;
+            background:#000;
+            width: 400px;
+            padding:20px;
+            margin: auto;
+            text-align: center;
+            margin-top:30px;
+        }
+        .container{
+            width:70%;
+            margin:auto;
+        }
+       nav a{
+            text-decoration: none;
+            color: white;
+            background: #928dab;
+            padding:5px;
+            border-radius: 5px;
+            transition: 1s;
+            transition-timing-function: linear;
+        }
+        nav li{
+            transition: 200ms;
+            transition-timing-function: ease-in-out;
+            margin-right: 10px;
+        }
+       nav ul{
+            justify-content: center;
+            text-align: center;;
+            display:flex;
+            margin-top:30px;
+            list-style: none;
+        }
+        nav li:hover{
+            transform: scale(1.1);
+        }
+       .output{
+           color: #fff;
+           margin-top:20px;
+           margin-bottom:30px ;
+           box-sizing: border-box;
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+       }
+       .temp{
+        border: 2px solid #acb6e5;        border-radius: 15px;
+        padding:10px;
+        width: 400px;
+        background: #185a9d;
+        /* background: #000; */
+
+        margin-top: 20px;
+        margin-bottom: 20px;
+       }       
+       .height{
+        border: 2px solid #acb6e5;        border-radius: 15px;
+        padding:10px;
+        width: 400px;
+        background: #ffa751;
+        /* background: #000; */
+        margin-top: 20px;
+        margin-bottom: 20px;
+       }
+       .weight{
+        border: 2px solid #acb6e5;
+        border-radius: 15px;
+        width: 400px;
+        padding:10px;
+        background: #9733ee;
+        /* background: #000; */
+        margin-top: 20px;
+
+        margin-bottom: 20px;
+       }
+       .bmi{
+        border: 2px solid #acb6e5;
+        border-radius: 15px;
+        width: 400px;
+        background: #61045f;
+        /* background: #000; */
+        padding:10px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+       }
+       .temp p,.bmi p,.height p,.weight p{
+        display:inline;
+       }
+
+       .input{
+           display:flex;
+           flex-direction: column;
+           box-sizing: border-box;
+           align-items: center;
+       }
+       label{
+        margin-top:30px;
+        color:#fff;
+        font-weight:bolder;
+        font-size: 25px;
+        text-align: left;
+    }
+    input[type="text"]{
+        margin-top :10px;
+        margin-bottom:10px;
+        padding: 12px 5px;
+        font-size: 18px;
+        width: 300px; 
+        outline:none;
+        border:none;
+        border-radius:10px ;
+        transition:200ms;
+        transition-timing-function: linear;
+    }
+
+    input[type="text"]:focus{
+        transform: scale(1.05);
+         border: 3px solid #ba8b02;
+
+    }
+    .getbtn, .setbtn{
+        display: flex;
+        flex-direction: column;
+        width: 200px;
+        
+       
+        
+    }
+
+    .stopAnimate{
+        visibility: hidden;
+        animation-play-state: paused;
+    }
+    
+    .annim{
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        width: 200px;
+        align-items: center;
+        justify-content: center;
+       
+    }
+    .annim>div{
+        animation-name:animate;
+        animation-duration: 700ms;
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+        background: rgba(175,182,229,0.4);
+        border-top:blue solid 3px;
+        border-bottom:#f00 solid 3px;
+        border-left: green solid 3px;
+        border-right: yellow solid 3px;
+        border-radius:50% 50% 50% 50% ;
+        width: 20px;
+        height: 20px;
+    }
+    @keyframes animate {
+    0% {}
+    25%{transform: rotate(90deg);}
+    50%{transform: rotate(180deg);}
+    75%{transform: rotate(270deg);}
+    100%{transform: rotate(360deg);}
+}
+    .getbtn input,.setbtn input{
+        font-weight: bolder;
+        font-size: 18px;
+        color: white;
+        border:none;
+        border-radius: 30px;
+        outline:none;
+        padding: 20px 3px;   
+        background-color: #ba8b02;
+        transition:200ms;
+        transition-timing-function: linear;
+    }
+
+    .getbtn input:hover,.setbtn input:hover{
+        transform: scale(1.1);
+    }
+
+    #errInfo{
+        background: rgba(175,182,229,0.4);
+        border: 2px solid #acb6e5;
+        padding:8px;
+        font-weight: bolder;
+        font-style: italic;
+        color:#f00;
+        font-size:20px;
+        min-height: 30px;
+        visibility: hidden;
+    }
+    #errInfo span{
+        color:yellow;
+        font-size: 23px;
+        font-style: normal;
+    }
+
+    @media(max-width:450px) {
+        input[type="text"],.temp,.height,.weight,.bmi, header{
+            width:250px;
+        }
+        header{
+            padding:10px 5px;
+        }
+        nav ul{
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .getbtn input:hover,.setbtn input:hover{
+        transform: scale(1);
+    }
+    .getbtn input:active,.setbtn input:active{
+        transform: scale(1.1);
+    }
+       
+        
+    }
+     .success{
+        background:rgba(240, 234, 234, 1.0);
+        border: 2px solid #acb6e5;
+        width: 0px;
+        min-height:75px;
+        margin:auto;
+        transition: 700ms;
+        visibility: hidden;
+        position: fixed;
+        top: 15%;;
+        left:25%;
+        text-align: center;
+        z-index: 2;
+        font-size: 30px;
+        font-weight: bolder;
+        /* padding:20px; */
+        color:green;
+     }
+     .error{
+        background:rgba(240, 234, 234, 1.0);
+        border: 2px solid #acb6e5;
+        width: 0px;
+        min-height:75px;
+        margin:auto;
+        transition: 700ms;
+        visibility: hidden;
+        position: fixed;
+        top: 15%;
+        left:25%;
+        text-align: center;
+        z-index: 2;
+        font-size: 30px;
+        font-weight: bolder;
+        /* padding:20px; */
+        color:#f00;
+
+     }
+     
+
+    </style>
+</head>
+<body id="top">
+    <div>
+         <p id="msg" class=""></p>
+    </div>
+    <div>
+        <header >
+            <span class="highlight">weight and Height</span><h1> Measuring device</h1>
+        </header>
+    </div>
+
+    <nav class="container">
+        <ul>
+            <li>  <a class = "currentPage" href="/">HOME</a></li>
+
+            <li>  <a href="/users">USERS</a></li>
+
+            <li>  <a href="/about">ABOUT</a></li>
+
+            <li>  <a href="/builtby">BUILT BY</a></li>
+
+        </ul>
+    </nav>
+
+    <section class="container">
+        <div class="output">
+            <div class="temp">
+                <h3>TEMPRATURE:</h3>
+                <p id="temp"></p><span> &deg;c</span>
+            </div>
+
+            <!-- &#8451; html entities for degreees  celcius -->
+            <!-- &deg; html entity fror the degree sign -->
+
+            <div class="height">
+                <h3>HEIGHT:</h3>
+                <p id="height"></p><span> m</span>
+            </div>
+
+            <div class="weight">
+                <h3>WEIGHT:</h3>
+                <p id="weight"></p><span> kg</span>
+            </div>
+
+            <div class="bmi">
+                <h3>BMI:</h3>
+                <p id="bmi"></p> kg/<span style ="font-weight:bolder;">&#13217;</span>
+            </div>
+        </div>
+
+        <div class="container getbtn" >
+            <input  id="getbtn" value="GET READINGS" type="button">
+
+        </div>
+        <div class="container annim">
+            <div id="animate" class="stopAnimate">
+
+            </div>
+
+        </div>
+
+
+        <div class = "input">
+          <label          for="firstName">Enter First Name</label>
+          <input id="firstName" placeholder="Enter first name" type="text">
+
+          <label          for="lastName">Enter Last Name</label>
+          <input id="lastName" placeholder="Enter last name" type="text">
+
+          <label          for="matric num">Enter Matric Number</label>
+          <input id="matric" placeholder="Enter matric number" type="text">
+          <p   style="margin-top:20px; text-align: center;" id="errInfo">
+            * some fields are left empty *<span>&nbsp; &nbsp; &#9888;</span>
+          </p>
+
+          <div style="margin-top:10px;"   class="container setbtn" >
+            <input id="setbtn" value="SUBMIT" type="button">
+        </div>
+
+
+
+
+        </div>
+
+    </section>
+    
+
+
+    
+<!-- <div>
+    <a href="#top" >Top</a>
+</div> -->
+
+<script>
+    let isAddData = true;
+    let isGetParams = true;
+    let firstName = document.getElementById("firstName");
+    let lastName =document.getElementById("lastName");
+    let matric =document.getElementById("matric");
+
+    let temp = document.getElementById("temp");
+    let height = document.getElementById("height");
+    let weight = document.getElementById("weight");
+    let bmi = document.getElementById("bmi");
+    let getBtn = document.getElementById("getbtn");
+    let setBtn = document.getElementById("setbtn");
+    let animate = document.getElementById("animate");
+    let msg = document.getElementById("msg");
+    let errInfo = document.getElementById("errInfo");
+    getbtn.addEventListener("click",streamData);
+
+    setbtn.addEventListener("click",setData);
+    let a = 0
+
+    function getParams(){
+            a++;
+            console.log("getting readings",a)
+            //temp.innerHTML = a;
+            //height.innerHTML = a;
+            //weight.innerHTML = a;
+            //bmi.innerHTML = a;
+            xhr = new XMLHttpRequest();
+            xhr.open("POST","/getparams",true);
+            xhr.onload = function(){
+		if(this.status == 200 && this.responseText != "error"){
+                let response = xhr.responseText;
+
+                let responseData = JSON.parse(response);
+
+                temp.innerHTML = `${responseData[0]}`;
+
+                height.innerHTML = `${responseData[1]}`;
+
+                weight.innerHTML = `${responseData[2]}`;
+
+                bmi.innerHTML = `${responseData[3]}`;
+
+		animate.classList.add("stopAnimate");
+
+
+                isGetParams = true;
+		
+		console.log("got readings");
+            }
+		else{
+			animate.classList.add("stopAnimate");
+                	isGetParams = true;
+			console.log("error reading");
+		}
+	}
+           xhr.setRequestHeader("content-type","application/x-www-form-urlencoded");
+            xhr.send("params=getParams");
+      }
+
+      var autoGet
+    function streamData(e){
+        if(getbtn.value == "GET READINGS" && isGetParams){
+            animate.classList.remove("stopAnimate");
+		getParams();
+		isGetParams = false;
+        }
+    }
+    let sucmsg
+
+    function setData(e){
+        console.clear();
+        let matricNum = matric.value;
+        let tempValue = temp.innerText;
+        let heightValue = height.innerText;
+        let weightValue = weight.innerText;
+        let bmiValue = bmi.innerText;
+        let fname = firstName.value;
+        let lname = lastName.value;
+        let date = new Date();
+        let regDate = date.getDate();
+        let regMonth= date.getMonth()+1;
+        let regYear = date.getFullYear();
+        if(isAddData && tempValue!=""&& heightValue!=""&&weightValue!=""&&bmiValue!=""&&fname!=""&&lname!=""){
+            if(matricNum == ""){
+                matricNum = "NULL";
+            }
+	    isAddData = false;
+            let name = fname+" "+lname;
+            let user = `<li> 
+                            <p name="username">Name: ${name}</p>
+                            <p>Temperature: ${tempValue}  °c</p>
+                            <p>Height: ${heightValue}m</p>
+                            <p>Weight: ${weightValue}kg</p>
+                            <p>BMI: ${bmiValue}kg/㎡</p>
+                            <p>matric number: ${matricNum}</p>
+                            <p>Register date: ${regDate}/${regMonth}/${regYear}</p>
+                            <button class="delBtn">X</button>
+                            
+                        </li>` 
+            let xhr = new XMLHttpRequest();
+            xhr.open("POST","/adduser",true);
+            xhr.onload = function(){
+                if(this.responseText == "okay" && this.status == 200){
+                    clearTimeout(sucmsg);
+                    msg.classList.remove("error");
+                    msg.classList.add("success");
+                    msg.style.transition = "700ms";
+                    msg.style.padding="20px";
+                    setTimeout(()=>msg.innerHTML = "user added sucessfully &#9989;",500);
+                    clearInterval(autoGet);
+                    getbtn.value = "GET READINGS";
+                    a = 0; // to delete this line when finished writing the code!
+                    msg.style.visibility = "visible";
+                    msg.style.width = "50%";
+                    sucmsg = setTimeout(()=> {
+                        msg.style.transition = "400ms";
+                        msg.innerText = "";
+                        msg.style.padding = "0px";
+                        msg.style.width = "0vw";
+                        msg.style.visibility = "hidden";
+			isAddData = true;
+                                },4000)
+                    temp.innerText = "";
+                    height.innerText = "";
+                    weight.innerText = "";
+                    bmi.innerText = "";
+                    firstName.value = "";
+                    lastName.value = "";
+                    matric.value = "";
+                    errInfo.style.visibility = "hidden";
+                }
+                else{
+                    console.log(user)
+                    clearTimeout(sucmsg);
+                    msg.classList.add("error");
+                    msg.classList.remove("success");
+                    msg.style.transition = "700ms";
+                    msg.style.padding="20px";
+                    setTimeout(()=>msg.innerHTML = "Error adding User <span style='color:red;'>&#9587;</span>",580);
+                    clearInterval(autoGet);
+                    getbtn.value = "GET READINGS";
+                    a = 0; // to delete this line when finished writing the code!
+                    msg.style.visibility = "visible";
+                    msg.style.width = "50%";
+                    sucmsg = setTimeout(()=> {
+                        msg.style.transition = "400ms";
+                        msg.innerText = "";
+                        msg.style.padding = "0px";
+                        msg.style.width = "0vw";
+                        msg.style.visibility = "hidden";
+			isAddData = true;
+                                },4000)
+                    errInfo.style.visibility = "hidden";
+
+                }
+
+            }
+	    xhr.setRequestHeader("content-type","application/x-www-form-urlencoded");
+
+            xhr.send("user="+user);
+
+
+        }
+        else if(isAddData){
+            errInfo.style.visibility = "visible";
+        }
+
+        animate.classList.add("stopAnimate");
+
+    }
+
+</script>
+</body>
+</html>

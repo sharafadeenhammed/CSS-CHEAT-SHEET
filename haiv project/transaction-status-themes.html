@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>transaction status themes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-white">
+
+  <!-- pending -->
+  <div class=" flex items-center justify-center my-3 ">
+    <div class="min-h-[50%] md:w-[50%] w-[90%] bg-[#f5f7f7] rounded-2xl  px-5 py-7 ">
+      <div
+        class="h-[40px] border-[4px] mx-auto border-[#967a09]/[0.9] w-[40px] rounded-full bg-[#967a09] flex items-center justify-center">
+        <i class="fa fa-ellipsis-h  text-white text-[25px]"></i>
+      </div>
+      <p class="text-[14px] font-semibold my-5 text-center">Payment is pending!</p>
+      <p class="text-[12px] my-5 text-start"> <span class="font-semibold">Hi</span> iremide &#127881;</p>
+      <p class="text-[14px] my-5 text-start">
+        We couldnt verify your payment. Kindly check through and verify your payment.
+        thank you for your time.
+      </p>
+
+    </div>
+  </div>
+
+  <!-- failed -->
+  <div class=" flex items-center justify-center my-3 ">
+    <div class="min-h-[50%] md:w-[50%] w-[90%] bg-[#f5f7f7] rounded-2xl px-5 py-7 ">
+      <div
+        class="h-[40px] border-[4px] mx-auto border-[#962812]/[0.9] w-[40px] rounded-full bg-[#962812] flex items-center justify-center">
+        <i class="fa fa-times text-white text-[25px]"></i>
+      </div>
+      <p class="text-[14px] font-semibold my-5 text-center">Payment Unsuccessful</p>
+      <p class="text-[12px] my-5 text-start"> <span class="font-semibold">Hi</span> iremide &#127881;</p>
+      <p class="text-[14px] my-5 text-start">
+        Ooops! you can try again later. we couldn't verify your payment. Thank you.
+        You can try again in few hours. we look forward to serving you.
+      </p>
+    </div>
+  </div>
+
+  <!-- success -->
+  <div class=" flex items-center justify-center my-3 ">
+    <div class="min-h-[50%] md:w-[50%] w-[90%] bg-[#f5f7f7] rounded-2xl px-5 py-7 ">
+      <div
+        class="h-[40px] border-[4px] mx-auto border-[#218a34]/[0.9] w-[40px] rounded-full bg-[#218a34] flex items-center justify-center">
+        <i class="fa fa-check text-[#CB7124] text-white text-[25px]"></i>
+      </div>
+      <p class="text-[14px] font-semibold my-5 text-center">Successful Transaction</p>
+      <p class="text-[12px] my-5 text-start"> <span class="font-semibold">Hi</span> iremide &#127881;</p>
+      <p class="text-[14px] my-5 text-start">
+        Thank you for your patronage. You have successfully purchased 20GB of data and payment hs been verified.
+      </p>
+    </div>
+  </div>
+
+</body>
+
+</html>

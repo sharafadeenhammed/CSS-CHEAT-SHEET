@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer | UI</title>
+    <style>
+        *{
+            padding: 0px;
+            margin: 0px;
+        }
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f2f2f2;
+            padding-bottom: 150px;
+        }
+        header{
+            padding-top: 20px;
+            margin: auto;
+        }
+        .space{
+            margin: 20px;
+        }
+        .container{
+            width: 70%;
+            margin: auto;
+
+        }
+        header h1{
+            width: 400px;
+            margin: auto;
+            text-align: center;
+            background:black;
+            color:#fff;
+            padding: 20px 10px;
+            border-radius: 25px;
+            
+        }
+        section{
+            margin-top: 20px;
+        }
+        .time{
+            background-color:#000 ;
+            font-size: 20px;
+            font-weight: bolder;
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            border-radius: 20px;
+            width: 400px;
+            margin: auto;
+            padding:10px ;
+        }
+        .time-input{
+            background-color:#000 ;
+            font-size: 20px;
+            font-weight: bolder;
+            text-align: center;
+            color: white;
+            border-radius: 15px;
+            width: 120px;
+            margin-left: 10px;
+            padding:10px ;
+            outline: none;
+        }
+        .time-container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 400px;
+            margin: auto;
+        }
+        .btn{
+            margin: auto;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: #000;
+            color: #fff;
+            outline: none;
+        }
+        .btn:hover,.time-input:hover,.time-input:focus{
+            background-color: #fff;
+            color: black;
+            border: 1px solid black;
+        }
+
+        /* ,.time-input:focus */
+
+        @media(max-width:450px) {
+            .container,.time,header h1{
+              width: 300px;
+            }
+            .time-input{
+                width:300px;
+            }
+        }
+
+    </style>
+</head>
+
+<body style="margin-bottom:200px;">
+
+    <h1 class="space"></h1>
+    
+    <header class="container">
+        <h1>Smart Output Timer</h1>
+    </header>
+    <h1 class="space"></h1>
+    <section class="container">
+        <div class="time" >
+            <div>
+                <label for=""> Time</label>
+                    <p>
+                        <span id="hours">0</span> :
+                        <span id="minites">0</span> :
+                        <span id="seconds">0</span>
+                    </p>
+           </div>
+
+        </div>
+    </section>
+
+    <!-- <section class="container">
+            <div id="time" >
+                <div>
+                    <label for=""> Time</label>
+                        <div>
+                            <input type="time" id = "setTime" min="00:00" max="06:00">
+                        </div>
+               </div>
+    
+            </div>
+    </section> -->
+    <h1 class="space"></h1>
+    <div class="time-container container">
+        <select name="hour" id="hour" class="time-input">
+            <option value=0>0hrs</option>
+            <option value=1>1hrs</option>
+            <option value=2>2hrs</option>
+            <option value=3>3hrs</option>
+            <option value=4>4hrs</option>
+            <option value=5>5hrs</option>
+            <option value=6>6hrs</option>
+        </select>
+        <select name="minites" id="minite" class="time-input">
+            <option value=0>0min</option>
+            <option value=1>1min</option>
+            <option value=2>2min</option>
+            <option value=3>3min</option>
+            <option value=4>4min</option>
+            <option value=5>5min</option>
+            <option value=6>6min</option>
+            <option value=7>7min</option>
+            <option value=8>8min</option>
+            <option value=9>9min</option>
+            <option value=10>10min</option>
+            <option value=11>11min</option>
+            <option value=12>12min</option>
+            <option value=13>13min</option>
+            <option value=14>14min</option>
+            <option value=15>15min</option>
+            <option value=16>16min</option>
+            <option value=17>17min</option>
+            <option value=18>18min</option>
+            <option value=19>19min</option>
+            <option value=20>20min</option>
+            <option value=21>21min</option>
+            <option value=22>22min</option>
+            <option value=23>23min</option>
+            <option value=24>24min</option>
+            <option value=25>25min</option>
+            <option value=26>26min</option>
+            <option value=27>27min</option>
+            <option value=28>28min</option>
+            <option value=29>29min</option>
+            <option value=30>30min</option>
+            <option value=31>31min</option>
+            <option value=32>32min</option>
+            <option value=33>33min</option>
+            <option value=34>34min</option>
+            <option value=35>35min</option>
+            <option value=36>36min</option>
+            <option value=37>37min</option>
+            <option value=38>38min</option>
+            <option value=39>39min</option>
+            <option value=40>40min</option>
+            <option value=41>41min</option>
+            <option value=42>42min</option>
+            <option value=43>43min</option>
+            <option value=44>44min</option>
+            <option value=45>45min</option>
+            <option value=46>46min</option>
+            <option value=47>47min</option>
+            <option value=48>48min</option>
+            <option value=49>49min</option>
+            <option value=50>50min</option>
+            <option value=51>51min</option>
+            <option value=52>52min</option>
+            <option value=53>53min</option>
+            <option value=54>54min</option>
+            <option value=55>55min</option>
+            <option value=56>56min</option>
+            <option value=57>57min</option>
+            <option value=58>58min</option>
+            <option value=59>59min</option>
+        </select>
+    </div>
+
+    <h1 class="space"></h1>
+    <div  class="container " style="text-align: center;">
+        <input id="startBtn" value="START" type="button" class="btn">
+    </div>
+
+    <h1 class="space"></h1>
+    <div  class="container" style="text-align: center;">
+        <input value="SET TIME" id="setBtn" type="button" class="btn">
+    </div>
+    <input id="hhh"onchange="print" type="date">
+
+
+
+    <script>
+         hhh = document.getElementById("hhh");
+         hhh.addEventListener("change",print)
+        function print(e){
+            console.log(e.target.value);
+        }
+        // hour = document.getElementById("hours");
+        // minites = document.getElementById("minites");
+        // seconds = document.getElementById("seconds");
+        // timeValue = document.getElementById("setTime");
+        // timeValue.addEventListener("input",logger);
+        let minValue = 0;
+        let  hourValue = 0;
+        let  totalMin = 0;
+        let a = 0
+        hour = document.getElementById("hour");
+        minite = document.getElementById("minite");
+        startBtn = document.getElementById("startBtn");
+        setBtn = document.getElementById("setBtn");
+        hour.addEventListener("change",printHour);
+        minite.addEventListener("change",printMinite);
+        startBtn.addEventListener("click",starter);
+
+        // function logger(){
+        //   let time = timeValue.value;
+        //   let timeArray = time.split(":");
+        //   console.log(parseInt(timeArray[0]));
+        //   console.log(parseInt(timeArray[1]));
+        //   let minites = 60*parseInt(timeArray[0]);
+        //   minites += parseInt(timeArray[1]);
+        //   console.log(time);
+        //   console.log(minites,"minites");
+
+        // }
+        function printHour(){
+            hourValue = parseInt(hour.value)
+            hourValue = hourValue*60;
+            totalMin = minValue + hourValue; 
+            console.log(totalMin,"min");
+       }
+        function printMinite(){
+            minValue = parseInt(minite.value);
+            totalMin = minValue + hourValue;
+            console.log(totalMin,"min");
+        }
+        function starter(){
+            console.log("hello btn",++a);
+            if(startBtn.value == "START"){
+                startBtn.value = "STOP";
+            }
+            else{
+                startBtn.value = "START";
+
+            }
+            if(startBtn.value == "STOP"){
+            setBtn.style.display = "none";
+            }
+            else{
+                setBtn.style.display = "block";
+            }
+
+
+        }
+
+
+    </script>
+    
+</body>
+</html>

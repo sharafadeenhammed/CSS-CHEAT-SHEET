@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Recreating Html</title>
+	<style type="text/css">
+		ul{
+			list-style:none;
+		}
+		*{
+			margin: 0;
+			padding: 0;
+		}
+		.container{
+			width: 80%;
+			margin: auto;
+
+		}
+		.grid li:nth-child(even){
+			
+			background:#cccccc;
+
+		}
+		.grid li{
+			background: #e6e6e6;
+			border: 1px solid #000000;
+			padding: 20px;
+		}
+		.grid{
+			display: grid;
+			grid-template-columns:1fr 2fr 1fr;
+			grid-auto-rows: minmax(100px,auto);
+			grid-gap: 1rem;
+		}
+		.box-1{
+			grid-column:1/3;
+			grid-row: 1/3;
+		}
+		.box-2{
+			grid-row: 1/3;
+		}
+		.box-3{
+			grid-row: 3;
+			grid-column: 2/4;
+		}
+
+
+
+
+	</style>
+</head>
+<body>
+	<div class="container">
+			<ul  class="grid">
+				<li class="box-1"><p>Box-1</p></li>
+				<li class="box-2"><p>Box-2</p></li>
+				<li class="box-3"><p>Box-3</p></li>
+				<li class="box-4"><p>Box-4</p></li>
+			</ul>
+		</div>
+	</div>
+</body>
+</html>

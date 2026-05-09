@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Site Bookmarker</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width initial-scale = 1.0">
+    <link rel="stylesheet" href="bookmaker.css">
+</head>
+<body onload="fetchBookmarks()">
+    <div class="container">
+        <div class="error-message" id="err"></div>
+        <h3>Bookmark Your Favourite Sites</h3>
+        <form id="my-form" action="" method="">
+            <label for="siteName">Site Name</label>
+            <input name="siteName" id="siteName" type="text" placeholder="Website Name">
+            <label for="">Site URL</label>
+            <input id="siteUrl" type="url" placeholder="Website URL">
+            <br>
+            <button type="submit" name="my_website">Submit</button>
+        </form>
+        
+    </div>
+    <div class="bookmarks-container" id="list-bookmarks">
+
+    </div>
+    <script src="bookmarker.js"></script>
+</body>
+</html>  
